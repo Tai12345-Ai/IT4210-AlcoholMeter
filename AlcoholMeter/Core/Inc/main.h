@@ -58,16 +58,14 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define VSYNC_FREQ_Pin GPIO_PIN_2
-#define VSYNC_FREQ_GPIO_Port GPIOE
-#define RENDER_TIME_Pin GPIO_PIN_3
-#define RENDER_TIME_GPIO_Port GPIOE
-#define FRAME_RATE_Pin GPIO_PIN_4
-#define FRAME_RATE_GPIO_Port GPIOE
-#define MCU_ACTIVE_Pin GPIO_PIN_5
-#define MCU_ACTIVE_GPIO_Port GPIOE
+#define RC522_RST_Pin GPIO_PIN_3
+#define RC522_RST_GPIO_Port GPIOE
+#define RC522_CS_Pin GPIO_PIN_4
+#define RC522_CS_GPIO_Port GPIOE
 #define SPI5_NCS_Pin GPIO_PIN_1
 #define SPI5_NCS_GPIO_Port GPIOC
+#define B1_Pin GPIO_PIN_0
+#define B1_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 
