@@ -24,6 +24,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "app_tasks.h"
 #include "Components/ili9341/ili9341.h"
 /* USER CODE END Includes */
 
@@ -243,6 +244,7 @@ int main(void)
   /* Call PreOsInit function */
   MX_TouchGFX_PreOSInit();
   /* USER CODE BEGIN 2 */
+  App_EarlyInit();
 
   /* USER CODE END 2 */
 
@@ -253,6 +255,7 @@ int main(void)
   sensorMutexHandle = osMutexNew(&sensorMutex_attributes);
 
   /* USER CODE BEGIN RTOS_MUTEX */
+  App_RtosInit();
   /* add mutexes, ... */
   /* USER CODE END RTOS_MUTEX */
 
