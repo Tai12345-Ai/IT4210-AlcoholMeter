@@ -1,0 +1,439 @@
+{
+  "Application": {
+    "Screens": [
+      {
+        "Name": "Main",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bg",
+            "Width": 240,
+            "Height": 320,
+            "LockPosition": true,
+            "Color": {
+              "Red": 18,
+              "Green": 24,
+              "Blue": 38
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtClock",
+            "X": 8,
+            "Y": 6,
+            "Width": 224,
+            "Height": 18,
+            "TextId": "__SingleUse_CLK1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 200,
+              "Green": 210,
+              "Blue": 225
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 24
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtStatus",
+            "X": 8,
+            "Y": 28,
+            "Width": 224,
+            "Height": 36,
+            "TextId": "__SingleUse_STS1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 140,
+              "Green": 210,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 64
+            },
+            "WideTextAction": 1
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtUid",
+            "X": 8,
+            "Y": 70,
+            "Width": 224,
+            "Height": 18,
+            "TextId": "__SingleUse_9NGV",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 190,
+              "Green": 200,
+              "Blue": 215
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtName",
+            "X": 8,
+            "Y": 90,
+            "Width": 224,
+            "Height": 24,
+            "TextId": "__SingleUse_NAM1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 40
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtRaw",
+            "X": 8,
+            "Y": 122,
+            "Width": 224,
+            "Height": 18,
+            "TextId": "__SingleUse_RAW1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 190,
+              "Green": 200,
+              "Blue": 215
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtMgL",
+            "X": 8,
+            "Y": 146,
+            "Width": 224,
+            "Height": 38,
+            "TextId": "__SingleUse_MGL1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtBlood",
+            "X": 8,
+            "Y": 188,
+            "Width": 224,
+            "Height": 24,
+            "TextId": "__SingleUse_BLD1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 220,
+              "Green": 225,
+              "Blue": 235
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 12
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtLevel",
+            "X": 8,
+            "Y": 218,
+            "Width": 224,
+            "Height": 34,
+            "TextId": "__SingleUse_LVL1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 32
+            },
+            "WideTextAction": 1
+          },
+          {
+            "Type": "Box",
+            "Name": "barBg",
+            "X": 10,
+            "Y": 264,
+            "Width": 220,
+            "Height": 18,
+            "Color": {
+              "Red": 44,
+              "Green": 53,
+              "Blue": 69
+            }
+          },
+          {
+            "Type": "Box",
+            "Name": "bar",
+            "X": 10,
+            "Y": 264,
+            "Width": 100,
+            "Height": 18,
+            "Color": {
+              "Red": 46,
+              "Green": 204,
+              "Blue": 113
+            }
+          },
+          {
+            "Type": "Container",
+            "Name": "popup",
+            "X": 12,
+            "Y": 90,
+            "Width": 216,
+            "Height": 130,
+            "Visible": false,
+            "Components": [
+              {
+                "Type": "Box",
+                "Name": "boxPopup",
+                "Width": 216,
+                "Height": 130,
+                "Color": {
+                  "Red": 142,
+                  "Green": 27,
+                  "Blue": 27
+                }
+              },
+              {
+                "Type": "TextArea",
+                "Name": "txtPopup",
+                "X": 10,
+                "Y": 12,
+                "Width": 196,
+                "Height": 106,
+                "TextId": "__SingleUse_DMKM",
+                "TextRotation": "0",
+                "Color": {
+                  "Red": 255,
+                  "Green": 255,
+                  "Blue": 255
+                },
+                "Wildcard1": {
+                  "UseBuffer": true,
+                  "BufferSize": 100
+                },
+                "WideTextAction": 1
+              }
+            ]
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerPhysicalButtonClicked",
+              "ButtonKey": 1
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "History"
+            }
+          }
+        ]
+      },
+      {
+        "Name": "History",
+        "Components": [
+          {
+            "Type": "Box",
+            "Name": "bgHist",
+            "Width": 240,
+            "Height": 320,
+            "LockPosition": true,
+            "Color": {
+              "Red": 18,
+              "Green": 24,
+              "Blue": 38
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtTitle",
+            "X": 8,
+            "Y": 10,
+            "Width": 224,
+            "Height": 24,
+            "TextId": "__SingleUse_HTL1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            }
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtH1",
+            "X": 8,
+            "Y": 48,
+            "Width": 224,
+            "Height": 66,
+            "TextId": "__SingleUse_HS11",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 72
+            },
+            "WideTextAction": 1
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtH2",
+            "X": 8,
+            "Y": 122,
+            "Width": 224,
+            "Height": 66,
+            "TextId": "__SingleUse_HS21",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 72
+            },
+            "WideTextAction": 1
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtH3",
+            "X": 8,
+            "Y": 196,
+            "Width": 224,
+            "Height": 66,
+            "TextId": "__SingleUse_HS31",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 255,
+              "Green": 255,
+              "Blue": 255
+            },
+            "Wildcard1": {
+              "UseBuffer": true,
+              "BufferSize": 72
+            },
+            "WideTextAction": 1
+          },
+          {
+            "Type": "TextArea",
+            "Name": "txtHint",
+            "X": 8,
+            "Y": 286,
+            "Width": 224,
+            "Height": 22,
+            "TextId": "__SingleUse_HNT1",
+            "TextRotation": "0",
+            "Color": {
+              "Red": 160,
+              "Green": 170,
+              "Blue": 185
+            }
+          }
+        ],
+        "Interactions": [
+          {
+            "InteractionName": "Interaction1",
+            "Trigger": {
+              "Type": "TriggerPhysicalButtonClicked",
+              "ButtonKey": 1
+            },
+            "Action": {
+              "Type": "ActionGotoScreen",
+              "ScreenTransitionType": "ScreenTransitionNone",
+              "ActionComponent": "Main"
+            }
+          }
+        ]
+      }
+    ],
+    "CustomContainerDefinitions": [],
+    "Name": "AlcoholMeter",
+    "Resolution": {
+      "Width": 240,
+      "Height": 320
+    },
+    "SelectedColorDepth": 16,
+    "StartupScreenName": "Main",
+    "SelectedStartupLanguage": "GB",
+    "TouchGfxPath": "../Middlewares/ST/touchgfx",
+    "UIPath": ".",
+    "AvailableColorDepths": [
+      16
+    ],
+    "AvailableLCDs": {
+      "16": "LCD16bpp"
+    },
+    "AvailableSections": [
+      "ExtFlashSection",
+      "IntFlashSection"
+    ],
+    "AvailableResolutions": [
+      {
+        "Width": 240,
+        "Height": 320
+      }
+    ],
+    "PhysicalButtons": [],
+    "FrameworkFeatures": {
+      "LCD16bpp": {
+        "Id": "LCD16bpp",
+        "IsEnabled": true
+      }
+    },
+    "GenerateAssetsCommand": "make -f simulator/gcc/Makefile assets -j8",
+    "PostGenerateCommand": "touchgfx update_project --project-file=simulator/msvs/Application.vcxproj",
+    "PostGenerateTargetCommand": "touchgfx update_project",
+    "CompileSimulatorCommand": "make -f simulator/gcc/Makefile -j8",
+    "RunSimulatorCommand": "build\\bin\\simulator.exe",
+    "CompileTargetCommandOverride": "make -f ../gcc/Makefile -j8",
+    "FlashTargetCommandOverride": "make -f ../gcc/Makefile flash",
+    "LandscapeSkinX": 0,
+    "LandscapeSkinY": 0,
+    "PortraitSkinX": 0,
+    "PortraitSkinY": 0,
+    "DisplayOrientation": "Portrait",
+    "Family": "STM32F4",
+    "SubFamily": "STM32F429/439",
+    "Toolchain": "STM32CubeIDE",
+    "Platform": "m4",
+    "ProjectFile": "../STM32F429I_DISCO_REV_D01.ioc",
+    "OptionalComponentsRoot": "../Middlewares/ST/touchgfx_components",
+    "OptionalComponents": [],
+    "AdditionalFeatures": [
+      "CWRVector",
+      "VectorFonts"
+    ]
+  },
+  "Version": "4.26.1",
+  "CreatedBy": "4.26.1"
+}
