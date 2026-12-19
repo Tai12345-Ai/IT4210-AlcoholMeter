@@ -45,6 +45,56 @@
 			<locationURI>PARENT-1-PROJECT_LOC/STM32F429XX_FLASH.ld</locationURI>
 		</link>
 		<link>
+			<name>Application/User/app_datetime.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_datetime.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_ds1307.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_ds1307.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_fmt.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_fmt.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_fsm.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_fsm.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_history.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_history.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_mq3.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_mq3.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_rfid.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_rfid.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_tasks.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_tasks.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_users.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_users.c</locationURI>
+		</link>
+		<link>
+			<name>Application/User/app_users_db.c</name>
+			<type>1</type>
+			<locationURI>PARENT-1-PROJECT_LOC/Core/Src/app_users_db.c</locationURI>
+		</link>
+		<link>
 			<name>Application/User/freertos.c</name>
 			<type>1</type>
 			<locationURI>$%7BPARENT-1-PROJECT_LOC%7D/Core/Src/freertos.c</locationURI>
