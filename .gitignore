@@ -1,0 +1,27 @@
+# Tài liệu môn học của thầy + file Excel có email sinh viên khác: KHÔNG đưa lên GitHub
+_reference/
+
+# Build output
+build/
+**/Debug/
+**/Release/
+TouchGFX/build/
+**/TouchGFX/build/
+**/simulator/msvs/**/Debug/
+**/simulator/msvs/**/Release/
+*.o
+*.d
+*.su
+*.map
+*.list
+
+# IDE / máy cá nhân
+.metadata/
+.settings/
+*.launch
+.vs/
+.vscode/
+__pycache__/
+
+# File tạm của TouchGFX Designer
+*.touchgfx.bak

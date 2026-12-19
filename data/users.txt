@@ -1,0 +1,11 @@
+# Danh sách thẻ nhân viên -> họ tên (lưu file dạng UTF-8)
+# Định dạng mỗi dòng:  UID_HEX;Họ tên
+#   - UID_HEX: 8 ký tự hex (4 byte), lấy từ log UART khi quẹt thẻ: "[RFID] UID=A3F21C09"
+#   - Dòng bắt đầu bằng # là chú thích
+# Sau khi sửa file này, chạy:  python tools/gen_users.py
+#
+# TODO: thay các UID mẫu dưới đây bằng UID thật của thẻ nhóm.
+00000001;Trần Hoài Nam
+00000002;Vũ Tuấn Minh
+00000003;Ngô Vũ Minh
+00000004;Đỗ Văn Tài
