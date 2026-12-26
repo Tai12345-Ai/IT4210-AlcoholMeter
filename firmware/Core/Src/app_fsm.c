@@ -4,6 +4,7 @@
  */
 #include "app_fsm.h"
 #include "app_config.h"
+#include "app_datetime.h"
 #include "app_fmt.h"
 #include "app_history.h"
 #include "app_mq3.h"
@@ -81,7 +82,7 @@ uint32_t Fsm_OnEvent(Fsm_t *f, const AppEvent_t *e, uint32_t now, float vNow)
     memcpy(f->uid, e->uid, 4);
     f->hasUser = true;
     const char *n = Users_Lookup(e->uid);
-    Fmt_Utf8Copy(f->name, sizeof f->name, n ? n : "Không rõ (thẻ chưa đăng ký)");
+    Fmt_Utf8Copy(f->name, sizeof f->name, n ? n : "Không rõ (chưa đăng ký)");
     f->popup[0] = '\0';
     if (f->state != ST_WARMUP) enter(f, ST_CARD_OK, now);
     return ACT_UI;
@@ -164,7 +165,13 @@ void Fsm_BuildUi(const Fsm_t *f, uint32_t now, float vNow, UiMsg_t *out)
              (unsigned long)secondsLeft(now, f->tState, MEASURE_MS));
     break;
   case ST_RESULT:
-    snprintf(out->status, sizeof out->status, "Kết quả đo. Bấm B1 để đo lại");
+    if (f->result.time.day != 0) {                     /* đề bài: hiện thời điểm đo */
+      char t[24];
+      DateTime_Format(t, sizeof t, &f->result.time);
+      snprintf(out->status, sizeof out->status, "Đo lúc %s\nBấm B1 để đo lại", t);
+    } else {                                           /* chưa đọc được DS1307 */
+      snprintf(out->status, sizeof out->status, "Kết quả đo. Bấm B1 để đo lại");
+    }
     break;
   }
   Fmt_Utf8Copy(out->popup, sizeof out->popup, f->popup);
@@ -191,7 +198,7 @@ void Fsm_BuildUi(const Fsm_t *f, uint32_t now, float vNow, UiMsg_t *out)
     }
     snprintf(out->levelText, sizeof out->levelText, "--");
   }
-  out->barPercent = (f->state == ST_WARMUP) ? 0 : MQ3_BarPercent(vNow, f->vClean);
+  out->barPercent = (f->state == ST_WARMUP) ? 0 : MQ3_BarPercent(out->volt, f->vClean); /* RESULT: đứng theo kết quả */
 
   for (int i = 0; i < UI_HIST_LINES; i++) {
     const Record_t *r = History_Get(i);

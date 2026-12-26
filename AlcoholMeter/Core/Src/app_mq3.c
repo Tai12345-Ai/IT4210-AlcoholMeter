@@ -29,7 +29,9 @@ float MQ3_MgL(float rs, float r0)
 {
   if (r0 <= 0.0f || rs <= 0.0f) return 0.0f;
   float mgL = MQ3_CURVE_A * powf(rs / r0, MQ3_CURVE_B);
-  return (mgL < MGL_DETECT_MIN) ? 0.0f : mgL;
+  /* Giữ cả giá trị rất nhỏ để số nhích khi thổi (mức vẫn do MGL_DETECT_MIN quyết định);
+   * chặn trên theo dải đo cảm biến để không hiện hàng trăm mg/L khi AO bão hòa. */
+  return (mgL > MGL_SENSOR_MAX) ? MGL_SENSOR_MAX : mgL;
 }
 
 float MQ3_Mg100ml(float mgL)

@@ -25,6 +25,12 @@ void DateTime_Format(char *buf, size_t n, const DateTime_t *t);
 /** @brief "HH:MM DD/MM" (cần buf >= 12 byte), dùng cho dòng lịch sử. */
 void DateTime_FormatShort(char *buf, size_t n, const DateTime_t *t);
 
+/**
+ * @brief  Đọc lệnh đặt giờ "T=YYYY-MM-DD HH:MM:SS" (gửi từ PC qua UART).
+ * @return 0 nếu đúng định dạng và ngày giờ hợp lệ (2000-2099), -1 nếu sai (out giữ nguyên).
+ */
+int DateTime_ParseCommand(const char *s, DateTime_t *out);
+
 #ifdef __cplusplus
 }
 #endif

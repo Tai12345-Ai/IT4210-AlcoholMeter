@@ -3,7 +3,7 @@
  * @brief   Máy trạng thái của máy đo nồng độ cồn.
  *
  *  WARMUP ──hết giờ──► IDLE ──quẹt thẻ──► CARD_OK ──B1 (dưới ngưỡng thấp)──► MEASURING
- *                        ▲                    ▲                                  │ hết 5 s
+ *                        ▲                    ▲                                  │ hết 10 s
  *                        └──hết 10 s── RESULT ◄──────────────────────────────────┘
  *  Giữ B1 3 s (trừ khi đang đo): bật/tắt màn lịch sử.
  *

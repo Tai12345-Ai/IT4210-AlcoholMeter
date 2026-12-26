@@ -24,10 +24,10 @@ float MQ3_Rs(float vout);
 /** @brief R0 (kOhm) tính từ điện áp đo trong không khí sạch: R0 = Rs_sạch / 60. */
 float MQ3_R0FromCleanAir(float voutClean);
 
-/** @brief Nồng độ cồn khí thở (mg/L) = A * (Rs/R0)^B; trả về 0 nếu dưới ngưỡng nhiễu. */
+/** @brief Nồng độ cồn khí thở (mg/L) = A * (Rs/R0)^B, chặn trên ở MGL_SENSOR_MAX. */
 float MQ3_MgL(float rs, float r0);
 
-/** @brief Quy đổi sang máu: mg/100ml ≈ 210 × mg/L. */
+/** @brief Quy đổi sang máu: mg/100ml = BREATH_TO_BLOOD × mg/L. */
 float MQ3_Mg100ml(float mgL);
 
 /** @brief Phân mức theo quy định VN: 0 = không phát hiện, 1, 2, 3. */

@@ -33,7 +33,7 @@ Bảo vệ: **28–31/12/2026**, phòng **803-B1** · Thời gian làm: **7 ngà
 - [ ] **Đăng ký giờ bảo vệ** ở sheet "Đăng kí giờ" (viết tên nhóm vào ô trống).
 - [ ] **Cả 4 người cài công cụ ở mục 2, dùng CÙNG phiên bản.** Đây là điều kiện bắt buộc, nếu lệch phiên bản thì file `.ioc` và `.touchgfx` sẽ bị đổi định dạng khi mở và gây conflict.
 - [ ] **Cắm điện cho MQ3 chạy liên tục 24 giờ** (burn-in) trước ngày 1.
-- [ ] Chuẩn bị: điện trở 10 kΩ và 20 kΩ (mạch chia áp), dây cắm, pin CR2032 cho DS1307, ít nhất 2 thẻ RFID, đồng hồ vạn năng.
+- [ ] Chuẩn bị: 2 điện trở 10 kΩ (mạch chia áp), dây cắm, pin CR2032 cho DS1307, ít nhất 2 thẻ RFID, đồng hồ vạn năng.
 
 ---
 
@@ -108,10 +108,10 @@ Ba con số này cả nhóm phải giống nhau, và phiên bản gói X-CUBE-TO
 
 ### 3.2 Ba lỗi điện có thể làm hỏng linh kiện
 
-1. **ADC chỉ chịu tối đa 3,3V, trong khi chân AO của MQ3 có thể lên gần 5V.** Phải dùng mạch chia áp: `AO → 10 kΩ → PC3 → 20 kΩ → GND`, khi đó V_PC3 = 2/3 × V_AO. Trong code nhân ngược lại với 1,5. **Đo bằng đồng hồ trước khi cắm vào kit.**
+1. **Kit chạy ADC ở 3V (đo được 0–3V), trong khi chân AO của MQ3 có thể lên gần 5V.** Phải dùng mạch chia áp: `AO → 10 kΩ → PC3 → 10 kΩ → GND`, khi đó V_PC3 = 1/2 × V_AO (tối đa 2,5V). Trong code nhân ngược lại với 2. **Đo bằng đồng hồ trước khi cắm vào kit.**
 2. **RC522 chỉ cấp 3,3V.**
 3. **Module Tiny RTC có điện trở kéo lên 5V trên SDA/SCL (`R2`, `R3`) và mạch sạc pin 5V (`D1`, `R4`, `R5`, `R6`).**
-   - Bus I2C3 đã có sẵn điện trở kéo lên 3V (`R29`, `R30` = 4,7 kΩ) trên kit `MB1075E` dùng chung với chip cảm ứng SX8651 → nên **tháo 2 điện trở kéo lên `R2`, `R3` trên module** (DS1307 vẫn nhận đúng mức logic 3,3V).
+   - Bus I2C3 đã có sẵn điện trở kéo lên 3V (`R29`, `R30` = 4,7 kΩ) trên kit `MB1075E` dùng chung với chip cảm ứng SX8651 → nên **tháo 2 điện trở kéo lên `R2`, `R3` trên module** (DS1307 vẫn nhận đúng mức logic 3V).
    - Mạch Tiny RTC mặc định có mạch sạc nhỏ giọt 5V cho pin sạc `LIR2032`. Nếu dùng pin không sạc **`CR2032`** (như pin đang gắn trên module của nhóm) thì **cần ngắt mạch sạc** (gỡ `D1`, `R5`, gỡ `R4` và nối tắt `R6`) hoặc tháo pin khi cấp nguồn 5V; nếu không pin có thể nóng/hỏng và `VBAT > 3,5V` sẽ làm DS1307 khóa giao tiếp I2C.
 
 ---
@@ -176,7 +176,7 @@ CARD_OK: hiện UID + tên, "Bấm B1 để đo"                   │
    ├── raw ≥ NGƯỠNG_THẤP → cảnh báo "Cảm biến chưa sạch,  │
    │                        vui lòng chờ…" (về CARD_OK)   │
    ▼ raw < NGƯỠNG_THẤP                                    │
-MEASURING: đếm ngược 5 s "Hãy thổi đều…", lấy giá trị đỉnh│
+MEASURING: đếm ngược 10 s "Hãy thổi đều…", lấy đỉnh     │
    ▼                                                      │
 RESULT: UID, tên, giờ, V thô, mg/L, mg/100ml, mức phạt    │
         → lưu lịch sử, bật LED; sau 10 s ──────────────────┘
@@ -190,11 +190,11 @@ EVT_BTN_LONG (ở mọi trạng thái trừ MEASURING) ⇄ màn HISTORY
 
 ### 4.4 Quy đổi MQ3 → nồng độ cồn
 
-1. `V_AO = adc / 4095 × 3,3 × 1,5` (nhân 1,5 để bù mạch chia áp).
+1. `V_AO = adc / 4095 × 3,0 × 2` (nhân 2 để bù mạch chia áp).
 2. `Rs = RL × (5 − V_AO) / V_AO`. **Đo RL trên module bằng đồng hồ vạn năng**, thường là 1 kΩ hoặc 10 kΩ.
 3. **Hiệu chuẩn R0** trong không khí sạch: theo datasheet, Rs/R0 khoảng 60 khi không có cồn, nên `R0 = Rs_sạch / 60`. Đo R0 khi kết thúc WARMUP.
 4. `mg/L hơi thở = A × (Rs/R0)^B`. Giá trị tham khảo: A khoảng 0,4, B khoảng −1,5. **Lấy khoảng 8 điểm trên đồ thị trong datasheet MQ-3 rồi fit lại bằng Excel.**
-5. Đổi sang máu: `mg/100ml ≈ 210 × mg/L` (tỷ lệ 2100:1). Phân mức theo quy định Việt Nam:
+5. Đổi sang máu: `mg/100ml = 200 × mg/L` (khớp quy định: 0,25 mg/L = 50 mg/100ml). Phân mức theo quy định Việt Nam:
 
 | Hơi thở (mg/L) | Máu (mg/100ml) | Mức | LED |
 |---|---|---|---|
@@ -562,10 +562,12 @@ TouchGFX/simulator/msvs/**/Release/
 
 | Thành viên | MSSV | Làm chính | Review chéo |
 |---|---|---|---|
-| **Trần Hoài Nam** | 20230054 | **Sở hữu `.ioc`**: cấu hình CubeMX, FreeRTOS (task, độ ưu tiên, queue, mutex), `app_tasks.c`, `app_fsm.c` (máy trạng thái, lịch sử), quản lý GitHub và merge | ADC / MQ3 |
-| **Vũ Tuấn Minh** | 20230053 | MQ3: mạch chia áp, ADC1 + DMA, lọc trung bình, hiệu chuẩn R0, công thức và bảng quy đổi, ngưỡng thấp, LED | Màn hình TouchGFX |
-| **Ngô Vũ Minh** | 20230084 | RC522 qua SPI4, `users.txt` + script sinh mã, DS1307 qua I2C3 (đặt giờ, đọc giờ, BCD) | FreeRTOS |
-| **Đỗ Văn Tài** | 20230062 | **Sở hữu `.touchgfx`**: 2 màn hình, font tiếng Việt, Model/Presenter/View, ButtonTask; README, sơ đồ, ảnh, video | RC522 + RTC |
+| **Trần Hoài Nam** | 20230054 | **Sở hữu `.ioc`**: cấu hình CubeMX, FreeRTOS (task, độ ưu tiên, queue, mutex), `app_tasks.c`, `app_fsm.c` (máy trạng thái, lịch sử), ButtonTask, tích hợp phần mềm | ADC / MQ3 |
+| **Vũ Tuấn Minh** | 20230053 | Phần mềm đo MQ3: ADC1 + DMA, lọc trung bình, R0, công thức và bảng quy đổi, ngưỡng thấp, LED; DS1307 qua I2C3 (đặt giờ, đọc giờ, BCD) | Màn hình TouchGFX |
+| **Ngô Vũ Minh** | 20230084 | **Sở hữu `.touchgfx`**: 2 màn hình, font tiếng Việt, Model/Presenter/View; RC522 qua SPI4, `users.txt` + script sinh mã | FreeRTOS |
+| **Đỗ Văn Tài** | 20230062 | Phần cứng: sơ đồ nối dây, lắp mạch 3 module với kit, mạch chia áp, nguồn cấp; nạp và kiểm thử trên mạch thật; quản lý GitHub, ảnh, video | RC522 + RTC |
+
+> Bảng này đã cập nhật ngày 26/12/2026. Bảng tiến độ ở mục 10 ghi theo cách chia ban đầu.
 
 ---
 
@@ -621,7 +623,7 @@ Theo mẫu `README.HENHUNG.md`:
 
 - **SPI:** 4 dây và vai trò; CPOL/CPHA; vì sao chân CS điều khiển bằng GPIO; RC522 đọc UID theo trình tự nào (REQA → Anticollision).
 - **I2C:** START/STOP, ACK, địa chỉ 7 bit; DS1307 là 0x68, STMPE811 là 0x41; vì sao cần điện trở kéo lên; định dạng BCD.
-- **ADC:** độ phân giải 12 bit; `V = X × 3,3 / 4095`; polling, ngắt và DMA khác nhau thế nào; vì sao cần chia áp; vì sao chọn sampling time dài.
+- **ADC:** độ phân giải 12 bit; `V = X × 3,0 / 4095`; polling, ngắt và DMA khác nhau thế nào; vì sao cần chia áp; vì sao chọn sampling time dài.
 - **MQ3:** nguyên lý cảm biến SnO2, Rs/R0, vì sao phải nung nóng, ảnh hưởng của độ ẩm.
 - **FreeRTOS:** task, độ ưu tiên, lập lịch preemptive, vì sao task nào cũng phải có lệnh chờ; queue và mutex; chọn độ ưu tiên dựa vào đâu; ngắt gọi hàm FreeRTOS phải có priority ≥ 5.
 - **TouchGFX:** mô hình Model–View–Presenter; `handleTickEvent` / `Model::tick`; wildcard buffer và `invalidate()`; vì sao không sửa thư mục `generated/`; quy trình Designer → CubeMX → CubeIDE.
