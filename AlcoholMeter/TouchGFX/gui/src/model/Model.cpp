@@ -48,6 +48,15 @@ void Model::tick()
         }
     }
 
+    // PC gửi giờ qua USB (tools/set_time.ps1): ghi vào DS1307 rồi đọc lại hiển thị ngay
+    DateTime_t cmd;
+    if (App_TakeClockCommand(&cmd))
+    {
+        bool ok = (DS1307_SetTime(&cmd) == 0);
+        App_Log(ok ? "[RTC] Da dat gio tu PC\r\n" : "[RTC] Loi ghi DS1307\r\n");
+        tickCnt = 60;
+    }
+
     // 2) Đọc giờ DS1307 mỗi ~1 s (60 tick). I2C3 dùng chung với cảm ứng, cùng task này.
     if (++tickCnt >= 60)
     {
@@ -106,7 +115,7 @@ void Model::makeDemo()
         std::snprintf(last.levelText, sizeof(last.levelText), "MỨC 2 (0,25–0,4 mg/L)");
         last.volt = 3.12f;
         last.mgL = 0.312f;
-        last.mg100 = 65.5f;
+        last.mg100 = 62.4f;
         last.level = 2;
         last.barPercent = 59;
         break;

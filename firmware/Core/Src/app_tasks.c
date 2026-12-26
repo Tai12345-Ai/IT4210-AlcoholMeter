@@ -73,6 +73,46 @@ void App_Log(const char *fmt, ...)
   if (locked) osMutexRelease(s_logMutex);
 }
 
+/* ---- Nhận lệnh đặt giờ từ PC: ngắt USART1 gom từng dòng, GUI_Task xử lý ----
+ * Ngắt được bật ở đây, KHÔNG bật "USART1 global interrupt" trong CubeMX
+ * (nếu bật, CubeMX sinh thêm một USART1_IRQHandler và bị trùng hàm). */
+static char s_rxLine[32];
+static volatile uint8_t s_rxLen;
+static volatile bool s_rxReady;      /* true: s_rxLine thuộc về GUI_Task, ngắt không ghi */
+
+void USART1_IRQHandler(void)
+{
+  uint32_t sr = USART1->SR;
+  if (!(sr & (USART_SR_RXNE | USART_SR_ORE))) return;
+  char c = (char)USART1->DR;         /* đọc SR rồi DR: xóa cả RXNE lẫn cờ lỗi */
+  if (s_rxReady) return;
+  if (c == '\r' || c == '\n') {
+    if (s_rxLen > 0) {
+      s_rxLine[s_rxLen] = '\0';
+      s_rxLen = 0;
+      s_rxReady = true;
+    }
+  } else if (s_rxLen < sizeof s_rxLine - 1u) {
+    s_rxLine[s_rxLen++] = c;
+  }
+}
+
+static void clockCommandInit(void)
+{
+  SET_BIT(USART1->CR1, USART_CR1_RXNEIE);
+  HAL_NVIC_SetPriority(USART1_IRQn, 6, 0);
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
+}
+
+bool App_TakeClockCommand(DateTime_t *t)
+{
+  if (!s_rxReady) return false;
+  bool ok = (DateTime_ParseCommand(s_rxLine, t) == 0);
+  s_rxReady = false;
+  if (!ok) App_Log("[RTC] Lenh sai. Dung: T=YYYY-MM-DD HH:MM:SS\r\n");
+  return ok;
+}
+
 static DateTime_t s_clock;
 
 void App_SetClock(const DateTime_t *t)
@@ -138,6 +178,13 @@ void App_EarlyInit(void)
     }
   } else {
     App_Log("[RTC] KHONG thay DS1307 tren I2C3 (dia chi 0x68)\r\n");
+    /* Chẩn đoán: ai đang trả lời trên I2C3? Module Tiny RTC đúng dây thì EEPROM (0x50)
+     * vẫn trả lời kể cả khi DS1307 (0x68) im lặng. */
+    for (uint8_t a = 0x08; a < 0x78; a++) {
+      if (HAL_I2C_IsDeviceReady(&hi2c3, (uint16_t)(a << 1), 1, 5) == HAL_OK)
+        App_Log("[I2C3] co thiet bi 0x%02X\r\n", a);
+    }
+    App_Log("[I2C3] quet xong\r\n");
   }
 
   if (HAL_ADC_Start_DMA(&hadc1, (uint32_t *)(uintptr_t)s_adcBuf, ADC_BUF_LEN) != HAL_OK) {
@@ -145,6 +192,8 @@ void App_EarlyInit(void)
   } else if (hadc1.DMA_Handle != NULL) {
     __HAL_DMA_DISABLE_IT(hadc1.DMA_Handle, DMA_IT_HT | DMA_IT_TC);
   }
+
+  clockCommandInit();
 }
 
 void App_RtosInit(void)

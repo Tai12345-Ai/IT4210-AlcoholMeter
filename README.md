@@ -23,7 +23,7 @@ Bài tập lớn môn Hệ nhúng (IT4210) – Đề tài 14 – Nhóm **pikachu
 **Sản phẩm**
 
 1. Quẹt thẻ RFID 13.56 MHz, hiện mã thẻ và họ tên (tra từ `data/users.txt`).
-2. Bấm B1 để đo: thổi 5 giây, hệ thống lấy giá trị đỉnh, hiện điện áp thô, mg/L khí thở, mg/100ml máu và mức vi phạm (đổi màu, LED xanh/đỏ).
+2. Bấm B1 để đo: thổi trong lượt đo 10 giây (MQ3 phản ứng chậm), hệ thống lấy giá trị đỉnh, hiện thời điểm đo, điện áp thô, mg/L khí thở, mg/100ml máu và mức vi phạm (đổi màu, LED xanh/đỏ).
 3. Chỉ cho đo lượt tiếp theo khi cảm biến đã về dưới ngưỡng thấp; nếu chưa thì hiện cảnh báo.
 4. Giữ B1 3 giây để mở màn lịch sử 3 lượt gần nhất (có thời điểm từ DS1307); giữ lần nữa để quay lại.
 5. Thời gian thực từ DS1307 (có pin nuôi); log đầy đủ qua UART để hiệu chuẩn.
@@ -38,10 +38,10 @@ Bài tập lớn môn Hệ nhúng (IT4210) – Đề tài 14 – Nhóm **pikachu
 
 | STT | Họ tên | MSSV | Công việc |
 |---|---|---|---|
-| 1 | Trần Hoài Nam | 20230054 | Cấu hình CubeMX (`.ioc`), FreeRTOS (task, độ ưu tiên, queue, mutex), máy trạng thái, lịch sử, tích hợp, quản lý GitHub |
-| 2 | Vũ Tuấn Minh | 20230053 | MQ3: mạch chia áp, ADC + DMA, lọc, hiệu chuẩn R0, công thức và bảng quy đổi, ngưỡng thấp, LED |
-| 3 | Ngô Vũ Minh | 20230084 | RC522 (SPI4), ánh xạ thẻ từ `users.txt`, DS1307 (I2C3, BCD) |
-| 4 | Đỗ Văn Tài | 20230062 | Giao diện TouchGFX (2 màn hình, font tiếng Việt, MVP), xử lý nút B1, báo cáo, video |
+| 1 | Trần Hoài Nam | 20230054 | Cấu hình CubeMX (`.ioc`), FreeRTOS (task, độ ưu tiên, queue, mutex), máy trạng thái, xử lý nút B1, lịch sử, tích hợp phần mềm |
+| 2 | Vũ Tuấn Minh | 20230053 | Phần mềm đo: ADC + DMA, lọc, R0, công thức và bảng quy đổi, ngưỡng thấp, LED; driver DS1307 (I2C3, BCD) |
+| 3 | Ngô Vũ Minh | 20230084 | Giao diện TouchGFX (2 màn hình, font tiếng Việt, MVP); driver RC522 (SPI4), ánh xạ thẻ từ `users.txt` |
+| 4 | Đỗ Văn Tài | 20230062 | Phần cứng: sơ đồ nối dây, lắp mạch MQ3 / RC522 / DS1307 với kit, mạch chia áp cho đầu ra MQ3, nguồn cấp; nạp và kiểm thử trên mạch thật (biến trở, hơi cồn, thẻ, giờ DS1307); quản lý GitHub, ảnh và video |
 
 ## 3. MÔI TRƯỜNG HOẠT ĐỘNG
 
@@ -53,14 +53,14 @@ Bài tập lớn môn Hệ nhúng (IT4210) – Đề tài 14 – Nhóm **pikachu
 | 1 | Module cảm biến cồn MQ3 | Đo nồng độ cồn trong hơi thở (đầu ra analog) |
 | 2 | Module RFID RC522 13.56 MHz + thẻ | Định danh người đo |
 | 3 | Module RTC DS1307 (Tiny RTC) + pin CR2032 | Thời gian thực cho thời điểm đo |
-| 4 | Điện trở 10 kΩ, 20 kΩ | Chia áp đầu ra MQ3 (5V) xuống ≤ 3,3V cho ADC |
+| 4 | 2 điện trở 10 kΩ | Chia áp đầu ra MQ3 (5V) xuống mức ADC đo được (0–3V) |
 | 5 | Nút B1, LED PG13/PG14, LCD cảm ứng (có sẵn trên kit) | Điều khiển và hiển thị |
 
 ## 4. SƠ ĐỒ SCHEMATIC
 
 | STM32F429 | Module ngoại vi | Ghi chú |
 |---|---|---|
-| PC3 (ADC1_IN13) | MQ3 AO (qua chia áp 10k/20k) | V_PC3 = 2/3 × V_AO |
+| PC3 (ADC1_IN13) | MQ3 AO (qua chia áp 10k/10k) | V_PC3 = 1/2 × V_AO |
 | 5V / GND | MQ3 VCC / GND | |
 | PE2 (SPI4_SCK) | RC522 SCK | |
 | PE5 (SPI4_MISO) | RC522 MISO | |
@@ -76,7 +76,6 @@ Bài tập lớn môn Hệ nhúng (IT4210) – Đề tài 14 – Nhóm **pikachu
 | PA9 / PA10 (USART1) | ST-LINK Virtual COM | Log 115200 baud |
 
 ![Sơ đồ nối dây](docs/images/wiring.png)
-<!-- TODO: vẽ sơ đồ bằng draw.io/Fritzing, lưu vào docs/images/wiring.png -->
 
 ## 5. TÍCH HỢP HỆ THỐNG
 
@@ -103,9 +102,9 @@ Bài tập lớn môn Hệ nhúng (IT4210) – Đề tài 14 – Nhóm **pikachu
 | RfidTask | BelowNormal | 512 | 200 ms | Đọc UID qua SPI4 |
 | defaultTask | Low | 128 | – | – |
 
-**Máy trạng thái:** `WARMUP (60 s, hiệu chuẩn R0) → IDLE → (quẹt thẻ) CARD_OK → (B1, dưới ngưỡng) MEASURING (5 s) → RESULT (10 s) → IDLE`; giữ B1 3 s để bật/tắt màn lịch sử (không áp dụng khi đang đo).
+**Máy trạng thái:** `WARMUP (60 s, hiệu chuẩn R0) → IDLE → (quẹt thẻ) CARD_OK → (B1, dưới ngưỡng) MEASURING (10 s) → RESULT (10 s) → IDLE`; giữ B1 3 s để bật/tắt màn lịch sử (không áp dụng khi đang đo).
 
-**Quy đổi MQ3:** `V_AO = ADC/4095 × 3,3 × 1,5` → `Rs = RL(5 − V)/V` → `R0 = Rs_sạch/60` → `mg/L = A·(Rs/R0)^B` → `mg/100ml ≈ 210 × mg/L`.
+**Quy đổi MQ3:** `V_AO = ADC/4095 × 3,0 × 2` → `Rs = RL(5 − V)/V` → `R0 = Rs_sạch/60` → `mg/L = A·(Rs/R0)^B` → `mg/100ml = 200 × mg/L` (theo quy định: 0,25 mg/L khí thở = 50 mg/100ml máu). `mg/L` chặn trên ở 10 (dải đo của MQ-3).
 
 | Khí thở (mg/L) | Máu (mg/100ml) | Mức |
 |---|---|---|
@@ -123,10 +122,27 @@ firmware/Core/{Inc,Src}/app_*.{h,c}   Code ứng dụng (chép vào dự án b�
 firmware/TouchGFX/gui/                Model, View, Presenter
 data/users.txt                        UID thẻ -> họ tên
 tools/gen_users.py                    Sinh app_users_db.c từ users.txt
+tools/set_time.ps1                    Đặt giờ DS1307 từ máy tính qua USB
 tests/host/                           Kiểm thử logic trên PC (gcc)
 tests/arm_check/                      Biên dịch thử bằng arm-none-eabi-gcc
-AlcoholMeter/                         Dự án CubeMX + TouchGFX (TODO: tạo bằng TouchGFX Designer)
+AlcoholMeter/                         Dự án CubeMX + TouchGFX (mở bằng STM32CubeIDE để build và nạp)
 ```
+
+**Build và nạp từ bản clone**
+
+Thư viện TouchGFX và code giao diện sinh tự động không nằm trong git, nên phải sinh lại trước khi build:
+
+1. Mở `AlcoholMeter/TouchGFX/AlcoholMeter.touchgfx` bằng **TouchGFX Designer 4.26.1**, bấm **Generate Code** (F4).
+2. Trong **STM32CubeIDE 2.0.0**: *File → Import → Existing Projects into Workspace*, chọn thư mục `AlcoholMeter/STM32CubeIDE`.
+3. Build (Ctrl+B), cắm kit rồi Run.
+
+**Đặt giờ cho DS1307:** cắm kit vào máy tính, đóng các cửa sổ đang mở cổng COM của kit, rồi chạy
+
+```
+powershell -ExecutionPolicy Bypass -File tools\set_time.ps1
+```
+
+Script gửi `T=YYYY-MM-DD HH:MM:SS` qua ST-LINK Virtual COM; kit ghi giờ vào DS1307. Chỉ cần làm khi DS1307 mất giờ (hết pin).
 
 ## 6. ĐẶC TẢ HÀM
 
@@ -135,7 +151,7 @@ AlcoholMeter/                         Dự án CubeMX + TouchGFX (TODO: tạo b�
  * Quy đổi điện trở cảm biến sang nồng độ cồn khí thở.
  * @param rs  Điện trở cảm biến hiện tại (kOhm)
  * @param r0  Điện trở chuẩn, hiệu chuẩn trong không khí sạch (kOhm)
- * @return    mg/L; trả về 0 nếu dưới ngưỡng nhiễu 0,05 mg/L
+ * @return    mg/L, chặn trên ở 10; dưới 0,05 mg/L được xếp mức "không phát hiện"
  */
 float MQ3_MgL(float rs, float r0);
 

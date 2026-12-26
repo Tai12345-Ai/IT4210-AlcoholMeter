@@ -8,6 +8,15 @@
 
 static uint8_t two(const char *p) { return (uint8_t)((p[0] - '0') * 10 + (p[1] - '0')); }
 
+/** Thứ trong tuần (1 = Chủ nhật .. 7 = Thứ bảy), công thức Sakamoto. */
+static uint8_t dayOfWeek(const DateTime_t *d)
+{
+  static const int t[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+  int y = d->year - (d->month < 3);
+  int w = (y + y / 4 - y / 100 + y / 400 + t[d->month - 1] + d->day) % 7; /* 0 = CN */
+  return (uint8_t)(w + 1);
+}
+
 void DateTime_FromBuild(const char *date, const char *time, DateTime_t *out)
 {
   static const char months[] = "JanFebMarAprMayJunJulAugSepOctNovDec";
@@ -25,11 +34,33 @@ void DateTime_FromBuild(const char *date, const char *time, DateTime_t *out)
   out->min  = two(&time[3]);
   out->sec  = two(&time[6]);
 
-  /* Thứ trong tuần (1 = Chủ nhật .. 7 = Thứ bảy), công thức Sakamoto */
-  static const int t[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
-  int y = out->year - (out->month < 3);
-  int w = (y + y / 4 - y / 100 + y / 400 + t[out->month - 1] + out->day) % 7; /* 0 = CN */
-  out->dow = (uint8_t)(w + 1);
+  out->dow = dayOfWeek(out);
+}
+
+int DateTime_ParseCommand(const char *s, DateTime_t *out)
+{
+  static const char fmt[] = "T=dddd-dd-dd dd:dd:dd";   /* d = một chữ số */
+  static const uint8_t mdays[] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+  if (strlen(s) != sizeof(fmt) - 1u) return -1;
+  for (size_t i = 0; i < sizeof(fmt) - 1u; i++) {
+    if (fmt[i] == 'd') { if (s[i] < '0' || s[i] > '9') return -1; }
+    else if (s[i] != fmt[i]) return -1;
+  }
+
+  DateTime_t t;
+  memset(&t, 0, sizeof t);
+  t.year  = (uint16_t)(two(&s[2]) * 100 + two(&s[4]));
+  t.month = two(&s[7]);
+  t.day   = two(&s[10]);
+  t.hour  = two(&s[13]);
+  t.min   = two(&s[16]);
+  t.sec   = two(&s[19]);
+  if (t.year < 2000 || t.year > 2099 || t.month < 1 || t.month > 12) return -1;
+  int dmax = mdays[t.month - 1] + ((t.month == 2 && t.year % 4 == 0) ? 1 : 0);
+  if (t.day < 1 || t.day > dmax || t.hour > 23 || t.min > 59 || t.sec > 59) return -1;
+  t.dow = dayOfWeek(&t);
+  *out = t;
+  return 0;
 }
 
 void DateTime_Format(char *buf, size_t n, const DateTime_t *t)

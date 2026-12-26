@@ -56,7 +56,7 @@ void MainView::show(const UiMsg_t& m)
     Unicode::snprintfFloat(txtBloodBuffer, TXTBLOOD_SIZE, "%.1f", m.mg100);
 
     txtLevel.setColor(levelColor(m.level));
-    bar.setColor(levelColor(m.level == UI_LEVEL_NONE ? 1 : m.level));
+    bar.setColor(levelColor(m.level));      // chưa có kết quả: xám
     bar.setWidth(barBg.getWidth() * m.barPercent / 100);
 
     if (m.popup[0] != '\0')

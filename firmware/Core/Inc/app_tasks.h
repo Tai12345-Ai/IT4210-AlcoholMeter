@@ -13,6 +13,7 @@
 #ifndef APP_TASKS_H
 #define APP_TASKS_H
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "app_types.h"
 
@@ -33,6 +34,13 @@ void App_Log(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 void App_SetClock(const DateTime_t *t);
 /** @brief AppTask lấy giờ gần nhất để gắn vào bản ghi đo. */
 void App_GetClock(DateTime_t *t);
+
+/**
+ * @brief  Lấy lệnh đặt giờ PC vừa gửi qua USART1 (tools/set_time.ps1).
+ *         Gọi trong GUI_Task vì I2C3 chỉ được dùng ở task này.
+ * @return true nếu có giờ mới hợp lệ trong *t.
+ */
+bool App_TakeClockCommand(DateTime_t *t);
 
 /* Entry function của các task (khai báo trong CubeMX, As external) */
 void StartSensorTask(void *argument);

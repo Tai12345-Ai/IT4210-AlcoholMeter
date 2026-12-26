@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Chép code của nhóm (thư mục firmware/) vào dự án TouchGFX/CubeMX thật.
 

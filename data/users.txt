@@ -5,7 +5,7 @@
 # Sau khi sửa file này, chạy:  python tools/gen_users.py
 #
 # TODO: thay các UID mẫu dưới đây bằng UID thật của thẻ nhóm.
-00000001;Trần Hoài Nam
+A3CAEE0D;Trần Hoài Nam
 00000002;Vũ Tuấn Minh
 00000003;Ngô Vũ Minh
-00000004;Đỗ Văn Tài
+A3566A1A;Đỗ Văn Tài

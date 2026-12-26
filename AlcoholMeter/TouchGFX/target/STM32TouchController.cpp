@@ -122,6 +122,13 @@ void BSP_TS_GetState(TS_StateTypeDef* TsState)
     static uint32_t _x = 0, _y = 0;
     uint16_t xDiff, yDiff, x, y, xr, yr;
 
+    /* Kit không dùng chip STMPE811 thì TsDrv còn NULL: bỏ qua cảm ứng để không treo. */
+    if (TsDrv == 0)
+    {
+        TsState->TouchDetected = 0;
+        return;
+    }
+
     TsState->TouchDetected = TsDrv->DetectTouch(TS_I2C_ADDRESS);
 
     if (TsState->TouchDetected)
